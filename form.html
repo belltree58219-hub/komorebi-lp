@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お客様情報の入力｜こもれび</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+<header class="topbar"><img src="images/logo.png" alt="KOMOREBI こもれび" width="660" height="207"></header>
+<ol class="steps" aria-label="申込の手順"><li aria-current="step">1 入力</li><li>2 確認</li><li>3 完了</li></ol>
+<main class="body">
+  <div class="mini-offer"><img src="images/package-with-tablets.jpg" alt=""><div><strong>こもれび 定期コース</strong><br>初回980円・2回目以降2,784円（税込）<br>送料無料・回数の縛りなし</div></div>
+  <h1>お客様情報の入力</h1>
+  <noscript><p class="error-summary">お申し込みにはJavaScriptを有効にしてください。</p></noscript>
+  <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden></div>
+  <form id="order-form" novalidate>
+    <fieldset class="field"><legend>氏名 <span class="tag">必須</span></legend><div class="pair"><div><input class="input" id="lastName" name="lastName" aria-describedby="lastName-error" autocomplete="family-name" placeholder="姓（例：佐藤）" aria-label="姓"><span class="error" id="lastName-error"></span></div><div><input class="input" id="firstName" name="firstName" aria-describedby="firstName-error" autocomplete="given-name" placeholder="名（例：美咲）" aria-label="名"><span class="error" id="firstName-error"></span></div></div></fieldset>
+    <fieldset class="field"><legend>フリガナ <span class="tag">必須</span></legend><div class="pair"><div><input class="input" id="lastKana" name="lastKana" aria-describedby="lastKana-error" placeholder="セイ" aria-label="セイ"><span class="error" id="lastKana-error"></span></div><div><input class="input" id="firstKana" name="firstKana" aria-describedby="firstKana-error" placeholder="メイ" aria-label="メイ"><span class="error" id="firstKana-error"></span></div></div></fieldset>
+    <div class="field"><label for="zip">郵便番号 <span class="tag">必須</span></label><input class="input input--zip" id="zip" name="zip" aria-describedby="zip-error" inputmode="numeric" autocomplete="postal-code" placeholder="1500001" maxlength="8"><span class="error" id="zip-error"></span><span class="hint" id="zip-status" aria-live="polite">7桁の数字を入力すると、住所を検索します。</span></div>
+    <div class="field"><label for="address">住所 <span class="tag">必須</span></label><input class="input" id="address" name="address" aria-describedby="address-error" autocomplete="street-address" placeholder="都道府県・市区町村・番地"><span class="error" id="address-error"></span></div>
+    <div class="field"><label for="building">建物名・部屋番号 <span class="tag tag--opt">任意</span></label><input class="input" id="building" name="building" aria-describedby="building-error" autocomplete="address-line2"><span class="error" id="building-error"></span></div>
+    <div class="field"><label for="tel">電話番号 <span class="tag">必須</span></label><input class="input" id="tel" name="tel" aria-describedby="tel-error" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="09000000000"><span class="error" id="tel-error"></span></div>
+    <div class="field"><label for="email">メールアドレス <span class="tag">必須</span></label><input class="input" id="email" name="email" aria-describedby="email-error" type="email" autocomplete="email" placeholder="sample@example.com"><span class="error" id="email-error"></span><span class="hint">申込完了メールの送付先です。</span></div>
+    <div class="field"><label for="password">マイページ用パスワード <span class="tag">必須</span></label><input class="input" id="password" name="password" aria-describedby="password-error" type="password" autocomplete="new-password" placeholder="8文字以上の英数字"><span class="error" id="password-error"></span><span class="hint">お届け日の変更や解約に使います。</span></div>
+    <fieldset class="field" id="payment-group"><legend>支払い方法 <span class="tag">必須</span></legend>
+      <label class="choice"><input type="radio" name="payment" value="card" checked>クレジットカード</label>
+      <div class="psp" data-pay="card">決済代行会社のカード情報入力欄<br>（未接続のため、カード情報は入力できません）</div>
+      <label class="choice"><input type="radio" name="payment" value="amazon" >Amazon Pay</label>
+      <p class="psp" data-pay="amazon" hidden>Amazon Payの登録情報を利用する想定です。<br>（未接続のため、お客様情報は上の欄に入力してください）</p>
+      <label class="choice"><input type="radio" name="payment" value="later" >コンビニ後払い（到着後14日以内）</label>
+      <span class="error" id="payment-error"></span>
+    </fieldset>
+    <div class="field">
+      <label class="agree"><input type="checkbox" id="agreeTerms" name="agreeTerms" aria-describedby="agreeTerms-error"><span><a href="terms.html" target="_blank">利用規約</a>に同意する <span class="tag">必須</span></span></label><span class="error" id="agreeTerms-error"></span>
+      <label class="agree"><input type="checkbox" id="agreePrivacy" name="agreePrivacy" aria-describedby="agreePrivacy-error"><span><a href="privacy.html" target="_blank">プライバシーポリシー</a>に同意する <span class="tag">必須</span></span></label><span class="error" id="agreePrivacy-error"></span>
+      <label class="agree"><input type="checkbox" id="news" name="news"><span>お知らせメールを受け取る <span class="tag tag--opt">任意</span></span></label>
+      <span class="hint">個人情報の利用目的と保管期間は、プライバシーポリシーに記載します。</span>
+    </div>
+    <button class="btn btn--apply" type="submit">入力内容を確認する</button>
+    <a class="subbtn" href="index.html">商品ページに戻る</a>
+  </form>
+</main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>
