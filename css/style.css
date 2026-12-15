@@ -1,0 +1,579 @@
+/* =========================================================
+   KOMOREBI LP (SP版)
+   1.変数  2.基本  3.共通部品  4.LP各セクション
+   5.固定CTA  6.フォーム/確認/完了  7.LINE/規定/メール
+   ========================================================= */
+
+/* 1. 変数 */
+:root {
+  --ivory: #F6F0E4;
+  --leaf: #6F8F72;
+  --leaf-dark: #4F6F54;
+  --leaf-deep: #3F5F45;
+  --apricot: #E8955A;
+  --text: #2F2F2F;
+  --sub: #5A564E;
+  --card: #FFFDF8;
+  --line: #E3D9C4;
+  --line-strong: #D9CDB4;
+  --error: #A8441C;
+  --round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --num: Jost, "Century Gothic", sans-serif;
+  --cta-h: 84px; /* 固定CTAの高さ。main.js が実測値に更新 */
+}
+
+/* 2. 基本 */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: calc(var(--cta-h) + 16px); }
+body { margin: 0; background: #E9E1CF; color: var(--text); font: 400 15px/1.8 var(--gothic); font-feature-settings: "palt"; }
+.page { max-width: 430px; margin: 0 auto; background: var(--ivory); min-height: 100vh; overflow: hidden; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--leaf-deep); }
+h1, h2, h3 { font-family: var(--round); line-height: 1.55; margin: 0 0 12px; }
+h2 { font-size: 25px; }
+h3 { font-size: 17px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--leaf-deep); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.nowrap { white-space: nowrap; }
+.center { text-align: center; }
+.num { font-family: var(--num); font-weight: 500; }
+.yen { font-family: var(--round); font-size: 15px; margin-left: 1px; }
+
+/* 3. 共通部品 */
+.section { padding: 44px 24px; }
+.section--card { background: var(--card); }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 8px 16px; border: 0; border-radius: 999px; font: 700 17px/1.45 var(--round); text-align: center; text-decoration: none; cursor: pointer; }
+.btn--apply { background: var(--apricot); color: var(--text); }
+.btn--line { background: var(--leaf-deep); color: #fff; font-size: 15px; min-height: 62px; }
+.btn[disabled] { background: #D8D2C4; color: var(--sub); cursor: default; }
+.demo-note { font-size: 12px; line-height: 1.7; color: var(--sub); border: 1px dashed var(--sub); border-radius: 8px; padding: 8px 12px; }
+.todo { background: #FFF1B8; padding: 0 4px; }
+
+/* 4-1. ファーストビュー */
+.fv { display: flex; flex-direction: column; background: #EADDC7; min-height: calc(100vh - var(--cta-h)); min-height: min(780px, calc(100svh - var(--cta-h))); }
+.fv__head { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 0; }
+.fv__logo { width: 128px; }
+.badge { font-size: 11px; font-weight: 700; color: var(--leaf-deep); border: 1px solid var(--leaf-deep); border-radius: 4px; padding: 1px 8px; }
+.fv__copy { padding: 0 24px; }
+.fv__title { margin: 18px 0 8px; font-size: 32px; line-height: 1.42; letter-spacing: .02em; }
+.fv__sub { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.7; }
+.fv__feature { display: inline-block; margin: 8px 0 0; padding: 2px 10px; border-radius: 6px; background: var(--card); font-size: 12.5px; font-weight: 700; color: var(--leaf-deep); }
+.fv__visual { position: relative; flex: 1 1 0; min-height: 130px; }
+.fv__visual img { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: auto; max-width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+  mask-composite: intersect; }
+.offer { margin: 0 14px 10px; padding: 10px 14px 12px; border-radius: 18px; background: var(--card); text-align: center; }
+.offer__prices { display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; }
+.offer__divider { height: 44px; background: var(--line-strong); }
+.offer__label { display: block; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.offer__price { display: block; font-size: 36px; line-height: 1.2; }
+.offer__terms { margin: 2px 0 0; font-size: 12px; line-height: 1.6; }
+.offer__cancel { margin: 4px 0 8px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; font-weight: 700; }
+.offer .btn { min-height: 52px; }
+
+/* 4-2. 共感 */
+.timeline { list-style: none; margin: 24px 0 28px; }
+.timeline li { display: grid; grid-template-columns: 58px 16px 1fr; column-gap: 12px; }
+.timeline time { font: 400 18px/1.5 var(--num); color: var(--leaf-dark); }
+.timeline__dot { position: relative; }
+.timeline__dot::before { content: ""; position: absolute; top: 9px; left: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); }
+.timeline__dot::after { content: ""; position: absolute; top: 19px; bottom: -9px; left: 8px; width: 1px; background: #C3BCA8; }
+.timeline li:last-child .timeline__dot::after { display: none; }
+.timeline li span:last-child { padding-bottom: 18px; }
+.bridge { background: var(--card); border-radius: 16px; padding: 20px 14px; text-align: center; }
+.bridge__lead { margin-bottom: 10px; }
+.bridge__main { margin-bottom: 8px; font: 700 18px/1.7 var(--round); color: var(--leaf-deep); }
+.bridge__note { margin: 0; font-size: 12px; color: var(--sub); }
+
+/* 4-3. 特長 */
+.icons3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+.icons3 img { width: 100%; }
+.nutrients { width: 100%; border-collapse: collapse; font-size: 14px; }
+.nutrients caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+.nutrients thead tr { background: var(--leaf-dark); color: #fff; font-size: 12px; }
+.nutrients th, .nutrients td { padding: 12px 10px; text-align: right; }
+.nutrients thead th { padding-block: 8px; }
+.nutrients th:first-child { text-align: left; }
+.nutrients tbody tr { border-bottom: 1px solid var(--line); }
+.nutrients td { font-family: var(--num); font-size: 17px; }
+.nutrients td:last-child { font-size: 20px; }
+.footnote { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--sub); }
+
+/* 4-4. 栄養素のはたらき */
+.func { padding: 16px 18px 8px; border-radius: 16px; background: var(--card); }
+.func + .func { margin-top: 14px; }
+.func h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding-bottom: 8px; font-size: 18px; color: var(--leaf-deep); border-bottom: 2px solid var(--leaf); }
+.func h3 img { flex: none; width: 36px; height: 36px; }
+.func ul { list-style: none; margin: 0; }
+.func li { position: relative; margin: 0; padding: 10px 0 10px 18px; }
+.func li + li { border-top: 1px dotted var(--line-strong); }
+.func li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+.func .subj { font-weight: 700; color: var(--leaf-deep); }
+.cautions { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line-strong); font-size: 12.5px; line-height: 1.8; color: #45423C; }
+.cautions p { margin: 0 0 8px; }
+.apply-block { margin-top: 32px; }
+.apply-block__terms { margin: 8px 0 0; text-align: center; font-size: 12px; }
+
+/* 4-5. 続けやすさ */
+.size-figure { margin: 0 -24px; }
+.size-figure img { width: 100%; }
+.size-figure figcaption { display: flex; justify-content: center; align-items: baseline; gap: 20px; padding-top: 10px; font-weight: 700; }
+.size-figure .num { font-size: 34px; }
+.pack-photo { width: 100%; height: 250px; object-fit: cover; object-position: 50% 60%; border-radius: 16px; margin: 28px 0 20px; }
+.points { list-style: none; }
+.points li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.points li:last-child { border-bottom: 1px solid var(--line); }
+.points svg { flex: none; width: 28px; height: 28px; margin-top: 4px; fill: none; stroke: var(--leaf-dark); stroke-width: 1.6; }
+.points small { font-size: 13px; }
+
+/* 4-6. 品質 */
+.quality { background: var(--leaf-dark); color: #fff; }
+.photos2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 12.5px; line-height: 1.65; }
+.photos2 figure { margin: 0; }
+.photos2 img { width: 100%; border-radius: 12px; }
+.photos2 figcaption { margin-top: 8px; font-weight: 700; }
+
+/* 4-7. 飲み方 */
+.howto__time { padding: 12px 16px; border-radius: 10px; background: var(--card); }
+.notice { margin: 28px 0; padding: 16px; border: 1.5px solid var(--leaf); border-radius: 12px; }
+.notice h3 { margin-bottom: 8px; font-size: 15px; }
+.notice ul { padding-left: 1.2em; font-size: 13.5px; }
+.spec { display: grid; grid-template-columns: 92px 1fr; margin: 0; border-top: 1px solid var(--line-strong); font-size: 12.5px; line-height: 1.7; }
+.spec dt, .spec dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line-strong); }
+.nf__unit { margin: 0 0 4px; font-weight: 700; }
+.nf { width: 100%; border-collapse: collapse; }
+.nf th, .nf td { padding: 3px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.nf td { text-align: right; }
+.nf tr:nth-child(5) th, .nf tr:nth-child(5) td { border-bottom: 1px solid var(--leaf); }
+.nf__note { display: block; margin: 8px 0 0; padding: 4px 6px; font-size: 11.5px; line-height: 1.6; }
+.spec dt { font-weight: 700; }
+
+/* 4-8. 価格 */
+.pricing { background: var(--leaf); padding-inline: 16px; }
+.pricing__head { color: #fff; text-align: center; }
+.pricing__head h2 { font-size: 26px; }
+.pricing__statement { font: 700 17px/1.8 var(--round); }
+.pricing__period { font-size: 13px; font-weight: 700; margin-bottom: 22px; }
+.sheet { background: var(--card); border-radius: 20px; padding: 22px 18px; }
+.sheet__title { text-align: center; font-weight: 700; }
+.price-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.price-pair > div { padding: 10px 4px; border-radius: 12px; background: var(--ivory); }
+.price-pair .num { display: block; font-size: 38px; line-height: 1.3; }
+.price-meta { margin: 10px 0 0; text-align: center; font-size: 12.5px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0; padding: 12px 0; border-block: 1px solid var(--line); font-weight: 700; }
+.total .num { font-size: 26px; }
+.terms-box { margin: 16px 0; padding: 14px; border: 2px solid var(--leaf-dark); border-radius: 14px; }
+.terms-box h3 { margin-bottom: 6px; font-size: 16px; text-align: center; }
+.checks { list-style: none; font-size: 13.5px; font-weight: 700; }
+.checks li { position: relative; padding: 5px 0 5px 24px; border-top: 1px solid var(--line); }
+.checks li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 6px; height: 11px; border: solid var(--leaf-dark); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.returns { font-size: 12.5px; line-height: 1.7; }
+.returns h3 { margin-bottom: 4px; font-size: 14px; }
+.returns ul { padding-left: 1.2em; }
+.compare { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 12px; text-align: center; }
+.compare th, .compare td { padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.compare thead { background: var(--ivory); }
+.compare th:first-child { text-align: left; padding-left: 6px; }
+.sheet__note { margin: 8px 0 16px; font-size: 11.5px; line-height: 1.7; color: var(--sub); }
+
+/* 4-9. Q&A */
+.faq details { border-top: 1px solid var(--line-strong); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line-strong); }
+.faq summary { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "＋"; color: var(--leaf-dark); font-size: 20px; line-height: 1.3; }
+.faq details[open] summary::after { content: "－"; }
+.faq details p { margin: 0 0 14px; }
+
+/* 4-10〜12. LINE・申込直前・フッター */
+.final { background: #EFE4CF; text-align: center; }
+.summary-list { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: var(--card); font-size: 13px; text-align: left; }
+.summary-list div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.summary-list dt { flex: none; }
+.summary-list dd { margin: 0; text-align: right; font-weight: 700; }
+.footer { background: var(--leaf-deep); color: #fff; padding: 40px 24px 28px; font-size: 12px; line-height: 1.8; }
+.footer a { color: #fff; }
+.footer__logo { width: 160px; margin-bottom: 16px; }
+.footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.footer__nav a { padding: 12px 0; }
+.footer__sns { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.footer__sns .official { margin-right: auto; padding: 10px 0; }
+.footer__sns .icon { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
+.footer__sns svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.6; }
+
+/* 5. 固定CTA */
+.has-cta .page { padding-bottom: var(--cta-h); background: var(--leaf-deep); }
+.has-cta main { background: var(--ivory); }
+.sticky-cta { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-width: 430px; margin: 0 auto; padding: 5px 14px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line-strong); text-align: center; }
+.sticky-cta p { margin: 0 0 3px; font-size: 11px; line-height: 1.6; }
+.sticky-cta .btn { min-height: 46px; font-size: 16px; }
+
+/* 画面の低い端末: FVを詰めて、価格とボタンが固定CTAに隠れないようにする */
+@media (max-height: 780px) {
+  .fv__head { padding-top: 8px; }
+  .fv__logo { width: 108px; }
+  .fv__title { margin: 8px 0 4px; font-size: 27px; line-height: 1.35; }
+  .fv__sub { font-size: 12.5px; line-height: 1.55; }
+  .fv__feature { margin-top: 4px; font-size: 11.5px; }
+  .fv__visual { min-height: 80px; }
+  .offer { margin-bottom: 6px; padding: 6px 12px 8px; }
+  .offer__price { font-size: 30px; }
+  .offer__terms, .offer__cancel { font-size: 11px; line-height: 1.5; }
+  .offer__cancel { margin-bottom: 6px; }
+  .offer .btn { min-height: 46px; font-size: 16px; }
+}
+@media (max-height: 700px) {
+  .sticky-cta p { display: none; } /* 同じ条件はFVの価格欄に表示 */
+  .fv__visual { min-height: 40px; }
+}
+/* さらに低い画面: 写真を価格・ボタンの下に回して、判断材料を先に見せる */
+@media (max-height: 620px) {
+  .fv { min-height: 0; }
+  .fv__head { padding-top: 6px; }
+  .fv__logo { width: 92px; }
+  .fv__title { margin: 4px 0 2px; font-size: 23px; }
+  .fv__sub { font-size: 11.5px; line-height: 1.5; }
+  .fv__feature { font-size: 11px; line-height: 1.6; }
+  .fv__visual { flex: none; height: 130px; }
+  .offer { margin: 2px 14px 4px; padding: 3px 12px 6px; }
+  .fv__title { line-height: 1.28; }
+  .fv__feature { margin-top: 1px; }
+  .offer__terms, .offer__cancel { line-height: 1.4; }
+  .offer__price { font-size: 26px; }
+  .offer__label { font-size: 11px; }
+  .offer__divider { height: 32px; }
+  .offer__cancel { margin: 2px 0 4px; padding-top: 2px; }
+  .offer .btn { min-height: 44px; }
+}
+@media (max-width: 359px) {
+  .fv__title { font-size: 23px; }
+  .fv__sub { font-size: 11.5px; }
+  .fv__feature { font-size: 10.5px; }
+  h2 { font-size: 22px; }
+  .price-pair .num { font-size: 32px; }
+}
+
+/* 6. フォーム・確認・完了 */
+.topbar { display: flex; justify-content: center; padding: 12px 20px; background: var(--card); }
+.topbar img { width: 130px; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 14px 20px; text-align: center; font-size: 12px; font-weight: 700; }
+.steps li { padding-bottom: 4px; border-bottom: 4px solid var(--line-strong); color: var(--sub); }
+.steps li.done { border-color: var(--leaf); color: var(--text); }
+.steps li[aria-current] { border-color: var(--leaf-dark); color: var(--text); }
+.body { padding: 8px 20px 36px; font-size: 14px; }
+.body h1 { font-size: 20px; }
+.mini-offer { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; padding: 12px; border: 1px solid var(--leaf); border-radius: 14px; background: var(--card); font-size: 12.5px; line-height: 1.6; }
+.mini-offer img { width: 76px; height: 76px; object-fit: cover; border-radius: 10px; }
+.field { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.field > label, .field legend { display: block; margin-bottom: 4px; padding: 0; font-weight: 700; }
+.tag { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 3px; background: var(--apricot); color: var(--text); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.tag--opt { background: none; color: var(--sub); font-weight: 400; }
+.input { width: 100%; height: 48px; padding: 0 12px; border: 1px solid #8C857A; border-radius: 8px; background: #fff; color: var(--text); font: 16px var(--gothic); }
+.input--zip { width: 170px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hint { display: block; margin-top: 4px; font-size: 12px; color: var(--sub); }
+.error { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--error); }
+.error:empty { display: none; }
+[aria-invalid="true"] { border: 2px solid var(--error); }
+.error-summary { margin-bottom: 18px; padding: 10px 14px; border: 2px solid var(--error); border-radius: 10px; background: var(--card); color: var(--error); font-weight: 700; }
+.choice { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 8px; padding: 8px 12px; border: 1px solid #8C857A; border-radius: 8px; background: var(--card); }
+.choice input, .agree input { flex: none; width: 20px; height: 20px; accent-color: var(--leaf-dark); }
+.field > .choice { display: flex; font-weight: 400; }
+.field > .agree { display: flex; font-weight: 400; }
+.psp { margin-bottom: 8px; padding: 16px 12px; border: 1.5px dashed var(--leaf); border-radius: 8px; font-size: 12.5px; text-align: center; color: var(--leaf-deep); }
+.agree { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; }
+.agree input { margin-top: 3px; }
+input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
+.subbtn { display: block; width: 100%; padding: 14px; text-align: center; font-size: 13px; }
+.panel { margin-bottom: 12px; padding: 14px 16px; border-radius: 14px; background: var(--card); }
+.panel--key { border: 2px solid var(--leaf-dark); }
+.panel h2 { margin: 12px 0 4px; font-size: 14px; }
+.panel h2:first-child { margin-top: 0; }
+.panel p:last-child { margin-bottom: 0; }
+.amounts { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; }
+.amounts dd { margin: 0; text-align: right; font-size: 17px; font-weight: 700; }
+.user { white-space: pre-line; overflow-wrap: anywhere; }
+.done-mark { width: 56px; height: 56px; margin: 8px auto 10px; }
+.order-no { font: 500 22px var(--num); overflow-wrap: anywhere; }
+.line-card { margin-bottom: 12px; padding: 24px 18px; border-radius: 18px; background: var(--leaf-deep); color: #fff; text-align: center; }
+.line-card h2 { font-size: 20px; }
+.line-card .btn { background: var(--apricot); color: var(--text); }
+.line-card p:last-child { margin: 10px 0 0; font-size: 12px; }
+
+/* 7. LINE・規定・メール */
+.chat { display: flex; flex-direction: column; min-height: 100vh; background: #DDE4D8; }
+.chat h1 { margin: 0; padding: 16px; background: var(--card); font-size: 16px; text-align: center; }
+.chat__log { flex: 1; padding: 20px 16px; font-size: 13.5px; }
+.bubble { max-width: 290px; margin-bottom: 12px; padding: 12px 14px; border-radius: 4px 18px 18px 18px; background: #fff; }
+.bubble img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+.bubble .btn { min-height: 46px; font-size: 14px; }
+.chat__menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--card); text-align: center; font-size: 12px; font-weight: 700; }
+.chat__menu span { padding: 22px 4px; background: var(--ivory); }
+.doc { padding: 24px 20px 36px; font-size: 13px; line-height: 1.75; }
+.doc h1 { font-size: 19px; }
+.doc h2 { margin-top: 24px; font-size: 15px; }
+.doc dl { margin: 0; padding: 4px 16px; border-radius: 14px; background: var(--card); }
+.doc dt { padding-top: 10px; font-weight: 700; }
+.doc dd { margin: 0; padding-bottom: 6px; }
+.mail { min-height: 100vh; padding: 22px 20px 36px; background: #fff; font-size: 13.5px; }
+.mail h1 { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.mail h2 { margin: 18px 0 2px; font-size: 13.5px; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* =========================================================
+   8. タブレット（600〜1023px）
+   横向きのスマートフォンはSP版のままにするため、高さも条件にする
+   ========================================================= */
+@media (min-width: 600px) and (max-width: 1023px) and (min-height: 500px) {
+  body { font-size: 16px; }
+  .page { max-width: 680px; }
+  .sticky-cta { max-width: 680px; }
+  .sticky-cta .btn { max-width: 480px; margin: 0 auto; }
+  .section { padding: 56px 56px; }
+  .pricing { padding-inline: 40px; }
+  h2 { font-size: 29px; }
+  .fv__head, .fv__copy { padding-inline: 56px; }
+  .offer { width: 100%; max-width: 520px; margin: 0 auto 16px; }
+  .size-figure { margin: 0; }
+  .size-figure img { border-radius: 16px; }
+  .pack-photo { height: 380px; }
+  .apply-block, .section .btn--line, .final .btn { max-width: 440px; margin-inline: auto; }
+  .body { max-width: 600px; margin: 0 auto; }
+  .doc, .mail { max-width: 680px; }
+}
+
+/* =========================================================
+   9. PC（1024px以上）
+   ========================================================= */
+@media (min-width: 1024px) {
+  :root { --wrap: 1080px; --side: max(40px, calc((100% - var(--wrap)) / 2)); }
+  body { font-size: 16px; line-height: 1.85; background: var(--ivory); }
+  .page { max-width: none; }
+  h2 { font-size: 34px; margin-bottom: 20px; }
+  h3 { font-size: 19px; }
+  .section { padding: 96px var(--side); }
+  .btn { transition: filter .15s; }
+  .btn:not([disabled]):hover { filter: brightness(1.05); }
+
+  /* 9-1. ファーストビュー：横長写真を背景に、左に文章と価格 */
+  .fv { position: relative; isolation: isolate; min-height: 0; padding: 0 var(--side) 56px; align-items: flex-start; }
+  .fv__head { align-self: stretch; justify-content: space-between; padding: 24px 0 0; }
+  .fv__logo { width: 176px; }
+  .badge { font-size: 13px; padding: 3px 12px; }
+  .fv__copy { padding: 0; }
+  .fv__title { margin: 40px 0 16px; font-size: 46px; line-height: 1.45; }
+  .fv__sub { font-size: 17px; line-height: 1.8; }
+  .fv__feature { margin-top: 16px; padding: 4px 16px; font-size: 15px; line-height: 1.8; }
+  .fv__visual { position: absolute; z-index: -1; order: 0; top: 0; bottom: 0; left: max(0px, calc(50% - 760px)); right: max(0px, calc(50% - 760px)); height: auto; min-height: 0; }
+  .fv__visual img { left: 0; width: 100%; max-width: none; height: 100%; transform: none; object-fit: cover; object-position: 10% 60%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-composite: source-over; mask-composite: add; }
+  .offer { width: 440px; margin: 28px 0 0; padding: 20px 24px 24px; border-radius: 22px; box-shadow: 0 16px 40px rgba(94, 74, 40, .12); }
+  .offer__label { font-size: 13px; }
+  .offer__price { font-size: 44px; }
+  .offer__divider { height: 54px; }
+  .offer__terms { margin: 4px 0 0; font-size: 13.5px; line-height: 1.8; }
+  .offer__cancel { margin: 8px 0 16px; padding-top: 8px; font-size: 13.5px; line-height: 1.8; }
+  .offer .btn { min-height: 62px; font-size: 19px; }
+
+  /* 9-2. 共感：左に朝の流れ、右に提案 */
+  #empathy { display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; align-content: center; }
+  #empathy h2 { grid-column: 1; }
+  .timeline { grid-column: 1; margin: 12px 0 0; }
+  .bridge { grid-column: 2; grid-row: 1 / 3; align-self: center; padding: 56px 32px; border-radius: 24px; }
+  .bridge__lead { font-size: 17px; }
+  .bridge__main { font-size: 24px; margin: 20px 0; }
+  .bridge__note { font-size: 14px; }
+
+  /* 9-3. 特長：左に説明、右に含有量表 */
+  #features { display: grid; grid-template-columns: 440px 1fr; column-gap: 80px; grid-template-rows: auto auto 1fr auto; }
+  #features > h2, #features > p.center { grid-column: 1; text-align: left; }
+  #features .icons3 { grid-column: 1; margin: 16px 0 0; gap: 16px; align-self: start; }
+  .nutrients { grid-column: 2; grid-row: 1 / 4; align-self: center; font-size: 16px; }
+  .nutrients caption { font-size: 18px; padding-bottom: 12px; }
+  .nutrients thead tr { font-size: 14px; }
+  .nutrients th, .nutrients td { padding: 22px 20px; }
+  .nutrients thead th { padding-block: 12px; }
+  .nutrients td { font-size: 22px; }
+  .nutrients td:last-child { font-size: 30px; }
+  #features .footnote { grid-column: 2; grid-row: 4; font-size: 13px; }
+
+  /* 9-4. 栄養素のはたらき：3列 */
+  #function { display: grid; grid-template-columns: 1fr 1.5fr 1fr; column-gap: 24px; }
+  #function > h2, #function > .cautions, #function > .apply-block { grid-column: 1 / -1; }
+  #function > h2 { text-align: center; margin-bottom: 40px; }
+  .func { padding: 24px 26px 14px; border-radius: 18px; }
+  .func + .func { margin-top: 0; }
+  .func h3 { padding-bottom: 12px; margin-bottom: 8px; font-size: 21px; }
+  .func h3 img { width: 44px; height: 44px; }
+  .func li { padding-block: 14px; }
+  .cautions { margin-top: 40px; padding-top: 24px; font-size: 13.5px; text-align: center; }
+  .cautions p { margin-bottom: 2px; }
+  .apply-block { width: 440px; justify-self: center; }
+  .apply-block__terms { font-size: 14px; }
+
+  /* 9-5. 続けやすさ：写真2枚を並べ、下に3つの特長 */
+  #habit { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  #habit > h2, #habit > p { grid-column: 1 / -1; text-align: center; }
+  #habit > p { margin-bottom: 40px; }
+  .size-figure { margin: 0; }
+  .size-figure img { height: 420px; object-fit: cover; border-radius: 20px; }
+  .size-figure figcaption { padding-top: 16px; font-size: 18px; }
+  .size-figure .num { font-size: 44px; }
+  .pack-photo { height: 420px; margin: 0; border-radius: 20px; }
+  .points { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+  .points li, .points li:last-child { border-bottom: 0; border-top: 2px solid var(--line); padding-top: 20px; }
+  .points small { font-size: 14px; }
+
+  /* 9-6. 品質 */
+  .quality { text-align: center; }
+  .quality .icons3 { max-width: 560px; margin: 32px auto 48px; gap: 40px; }
+  .photos2 { gap: 32px; max-width: 960px; margin: 0 auto; font-size: 17px; }
+  .photos2 img { border-radius: 20px; }
+  .photos2 figcaption { margin-top: 14px; }
+  .quality .footnote { margin-top: 24px; font-size: 15px !important; }
+
+  /* 9-7. 飲み方：左に飲み方と注意、右に商品情報 */
+  #howto { display: grid; grid-template-columns: 420px 1fr; column-gap: 80px; grid-template-rows: auto auto 1fr; align-content: start; }
+  #howto > h2, #howto > .howto__time, #howto > .notice { grid-column: 1; }
+  .howto__time { padding: 18px 22px; margin: 0; }
+  .notice { align-self: start; padding: 24px; margin: 24px 0 0; }
+  .notice h3 { font-size: 17px; }
+  .notice ul { font-size: 15px; }
+  #howto > h3 { grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 20px; }
+  .spec { grid-column: 2; grid-row: 2 / 4; align-self: start; grid-template-columns: 140px 1fr; font-size: 14.5px; }
+  .spec dt, .spec dd { padding: 14px 0; }
+
+  /* 9-8. 価格：左に価格と申込、右に解約・返品 */
+  .pricing { padding-inline: var(--side); }
+  .pricing__head h2 { font-size: 40px; }
+  .pricing__statement { font-size: 22px; }
+  .pricing__period { font-size: 15px; margin-bottom: 40px; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 48px; align-content: start; max-width: 1000px; margin: 0 auto; padding: 48px; border-radius: 28px; }
+  .sheet > * { grid-column: 1; }
+  .sheet__title { font-size: 19px; }
+  .price-pair { gap: 16px; }
+  .price-pair > div { padding: 20px 8px; }
+  .price-pair .num { font-size: 56px; }
+  .price-meta { font-size: 14px; }
+  .total { margin: 20px 0; padding: 18px 0; font-size: 17px; }
+  .total .num { font-size: 36px; }
+  .compare { margin: 0; font-size: 14px; }
+  .compare th, .compare td { padding: 12px 6px; }
+  .sheet__note { font-size: 12.5px; margin: 14px 0 24px; }
+  .sheet > .terms-box { grid-column: 2; grid-row: 1 / 6; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 24px; }
+  .terms-box h3 { font-size: 19px; }
+  .checks { font-size: 15px; }
+  .checks li { padding-block: 10px; }
+  .checks li::before { top: 16px; }
+  .sheet > .returns { grid-column: 2; grid-row: 6 / 8; display: flex; flex-direction: column; justify-content: center; margin-top: 16px; padding: 20px 24px; border-radius: 14px; background: var(--ivory); font-size: 14px; }
+  .sheet > .btn { align-self: start; min-height: 66px; font-size: 20px; }
+
+  /* 9-9〜11. Q&A・LINE・申込直前 */
+  .faq { padding-inline: max(40px, calc((100% - 800px) / 2)); }
+  .faq > h2, .faq > p { text-align: center; }
+  .faq > p { margin-bottom: 32px; }
+  .faq summary { padding: 22px 0; font-size: 17px; }
+  .faq details p { margin-bottom: 22px; }
+  #line .btn { width: 440px; margin: 24px auto 0; min-height: 70px; font-size: 17px; }
+  .final { display: grid; grid-template-columns: 1fr 460px; grid-template-rows: auto auto 1fr; column-gap: 80px; text-align: left; align-content: center; }
+  .final > * { grid-column: 1; }
+  .final > .btn { align-self: start; max-width: 440px; margin-top: 16px; }
+  .final > .summary-list { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; padding: 24px 32px; font-size: 15px; border-radius: 20px; }
+  .summary-list div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .summary-list div:last-child { border-bottom: 0; }
+
+  /* 9-12. フッター */
+  .footer { display: grid; grid-template-columns: 1fr 440px; grid-template-rows: auto auto 1fr; column-gap: 80px; padding: 64px var(--side) 48px; font-size: 13.5px; }
+  .footer > img, .footer > p { grid-column: 1; }
+  .footer__logo { width: 190px; }
+  .footer__nav { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+  .footer__sns { grid-column: 2; grid-row: 3; align-self: start; }
+
+  /* 固定CTA：PCでは横一列の細いバー */
+  .sticky-cta { display: flex; justify-content: center; align-items: center; gap: 40px; max-width: none; padding: 10px 40px; }
+  .sticky-cta p { display: block; margin: 0; font-size: 15px; font-weight: 700; }
+  .sticky-cta .btn { width: 360px; min-height: 50px; font-size: 17px; }
+
+  /* 9-13. フォーム・確認・完了 */
+  .topbar { padding: 20px; border-bottom: 1px solid var(--line); }
+  .topbar img { width: 180px; }
+  .steps { max-width: 640px; margin: 0 auto; padding: 32px 0 8px; gap: 12px; font-size: 14px; }
+  .body { width: 100%; margin: 0 auto; padding: 32px 40px 80px; font-size: 15px; }
+  .body h1 { font-size: 27px; }
+  .btn[type="submit"], #submit-order { max-width: 440px; margin: 16px auto 0; min-height: 64px; font-size: 19px; }
+  .subbtn { font-size: 14px; }
+
+  /* 入力：左に商品内容（追従）、右にフォーム */
+  .body:has(#order-form) { max-width: 1080px; display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 40px; align-content: start; }
+  .body:has(#order-form) > * { grid-column: 2; }
+  .body:has(#order-form) > .mini-offer { grid-column: 1; grid-row: 1 / 5; position: sticky; top: 24px; align-self: start; flex-direction: column; text-align: center; margin: 0; padding: 24px; font-size: 14px; }
+  .mini-offer img { width: 100%; height: auto; aspect-ratio: 1; }
+  #order-form { padding: 32px 40px; border-radius: 20px; background: var(--card); }
+  .field { margin-bottom: 24px; }
+  .input { height: 52px; }
+  .input--zip { width: 220px; }
+
+  /* 確認：2列 */
+  #confirm { max-width: 1000px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-content: start; }
+  #confirm > * { grid-column: 1 / -1; }
+  #confirm > section { grid-column: auto; margin-bottom: 24px; padding: 24px 28px; }
+  #confirm > h1, #confirm > p { text-align: center; }
+  #confirm > .demo-note, #confirm > .btn, #confirm > .subbtn { width: 440px; justify-self: center; }
+
+  /* 完了：左に注文内容と解約方法、右にLINE */
+  #complete { max-width: 1000px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 24px; align-content: start; }
+  #complete > * { grid-column: 1 / -1; }
+  #complete > .demo-note { justify-self: center; margin-bottom: 32px; }
+  #complete > section { grid-column: 1; padding: 24px 28px; }
+  #complete > .line-card { grid-column: 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; padding: 40px 28px; }
+  #no-order { max-width: 640px; text-align: center; }
+
+  /* 規定ページ・メール・LINE画面 */
+  .doc { max-width: 880px; margin: 0 auto; padding: 56px 40px 80px; font-size: 15px; }
+  .doc h1 { font-size: 27px; }
+  .doc h2 { font-size: 18px; margin-top: 32px; }
+  .doc dl { display: grid; grid-template-columns: 200px 1fr; padding: 12px 32px; }
+  .doc dt, .doc dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .doc dt:last-of-type, .doc dd:last-of-type { border-bottom: 0; }
+  .mail { max-width: 680px; min-height: 0; margin: 48px auto; padding: 48px 56px; border-radius: 16px; font-size: 15px; }
+  .mail .btn { max-width: 440px; margin: 16px auto 0; }
+  body:has(.chat) { background: #E9E1CF; }
+  .chat { max-width: 430px; margin: 32px auto; min-height: calc(100vh - 64px); border-radius: 24px; }
+}
+
+/* PC：横幅が狭め（1024〜1279px）は商品とグラスが収まる位置に寄せる */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .fv__visual img { object-position: 58% 60%; }
+}
+/* PC：高さの低いノートPCでも、価格と申込ボタンが固定CTAに隠れないように詰める */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .fv { padding-bottom: 20px; }
+  .fv__head { padding-top: 12px; }
+  .fv__logo { width: 140px; }
+  .fv__title { margin: 14px 0 8px; font-size: 34px; line-height: 1.38; }
+  .fv__sub { font-size: 14px; line-height: 1.65; }
+  .fv__feature { margin-top: 8px; font-size: 13px; }
+  .offer { width: 420px; margin-top: 12px; padding: 10px 20px 14px; }
+  .offer__price { font-size: 36px; }
+  .offer__divider { height: 44px; }
+  .offer__terms { font-size: 12.5px; line-height: 1.6; }
+  .offer__cancel { margin: 4px 0 8px; padding-top: 4px; font-size: 12px; line-height: 1.6; }
+  .offer__cancel br { display: none; }
+  .offer .btn { min-height: 48px; font-size: 17px; }
+}
+
+/* PC：横長で低い画面は、写真を右寄せにして商品全体を見せる */
+@media (min-width: 1280px) and (max-height: 820px) {
+  .fv__visual img { left: auto; right: 0; width: auto; height: 100%; object-fit: contain;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 24%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 24%, #000 94%, transparent); }
+}
