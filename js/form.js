@@ -4,6 +4,7 @@
   var config = window.KOMOREBI_CONFIG || {};
   var DRAFT_KEY = "komorebi.draft";   // 入力内容（パスワード・カード情報は保存しない）
   var ORDER_KEY = "komorebi.order";   // 完了画面で表示する内容
+  var REQUEST_KEY = "komorebi.requestId"; // 二重登録防止用の申込ID
 
   var PAYMENTS = {
     card:   { label: "クレジットカード", billing: "各回の発送時に請求します。" },
@@ -187,60 +188,94 @@
     fill({ paymentLabel: pay.label, billing: pay.billing, customer: customer }, "data-out");
     root.hidden = false;
 
+    // 接続済みの間は「デモ版です」の注意書きを隠す（README「接続後に削除」の運用と同じ）
+    if (config.orderApiUrl) {
+      document.querySelectorAll(".demo-note").forEach(function (el) { el.hidden = true; });
+    }
+
+    // 1回の申込につき1つのID。通信が途中で切れて再送しても、サーバー側で二重登録されない
+    var requestId = load(REQUEST_KEY);
+    if (!requestId) { requestId = newRequestId(); save(REQUEST_KEY, requestId); }
+
     var button = document.getElementById("submit-order");
+    var errorBox = document.getElementById("submit-error");
     button.addEventListener("click", function () {
+      if (button.disabled) return;
       button.disabled = true; // 二重送信を防ぐ
-      sendOrder(d).then(function (result) {
+      errorBox.textContent = "";
+      sendOrder(d, requestId).then(function (result) {
         save(ORDER_KEY, {
           orderNo: result.orderNo, demo: result.demo, email: d.email,
           name: d.lastName + " " + d.firstName,
           paymentLabel: pay.label, billing: pay.billing
         });
         remove(DRAFT_KEY);
+        remove(REQUEST_KEY);
         location.href = "complete.html";
-      }).catch(function () {
+      }).catch(function (err) {
+        console.error("[KOMOREBI] 注文の送信に失敗しました:", err);
         button.disabled = false;
-        document.getElementById("submit-error").textContent =
+        errorBox.textContent =
           "送信できませんでした。入力内容は保持されています。時間をおいて、もう一度お試しください。";
       });
     });
   }
 
-  /*
-   * 注文の送信。orderApiUrl が空欄の間はどこにも送らず、デモ用の番号を返す。
-   * 本番ではサーバー側で、決済・注文番号の発行・パスワード登録・完了メール送信を行う。
-   * パスワードとカード情報の受け渡しは、接続するサービスの仕様に合わせて実装すること。
-   */
-  function sendOrder(data) {
-  if (!config.orderApiUrl) {
-    return Promise.resolve({
-      orderNo: "DEMO-" + String(Date.now()).slice(-8),
-      demo: true
-    });
+  function newRequestId() {
+    try {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    } catch (e) { /* 下の方式を使う */ }
+    return "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
   }
 
-  const orderNo = "KOM-" +
-    new Date().toISOString().slice(0, 10).replace(/-/g, "") +
-    "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+  /*
+   * 注文の送信（Google Apps Script ウェブアプリ → Googleスプレッドシート）。
+   * ・orderApiUrl が空欄のときは「送信先なし」として失敗扱いにする（完了画面へ進まない）。
+   * ・Content-Type を text/plain にして「単純リクエスト」にする。application/json だと
+   *   ブラウザがCORSのプリフライト(OPTIONS)を送り、GASはOPTIONSに応答できず失敗するため。
+   * ・mode:"no-cors" は使わない。応答（成功/失敗）を読めなくなるため。
+   * ・サーバーが { ok:true, orderNo } を返したときだけ成功とする。
+   */
+  var SEND_TIMEOUT_MS = 25000;
+  function sendOrder(data, requestId) {
+    var url = config.orderApiUrl;
+    if (!url) return Promise.reject(new Error("orderApiUrl が未設定です（js/config.js）"));
+    if (/script\.google\.com\/macros\/s\//.test(url) && !/\/exec(\?.*)?$/.test(url)) {
+      return Promise.reject(new Error("GASのURLが /exec で終わっていません（/dev は使えません）: " + url));
+    }
 
-  const payload = Object.assign({}, data, {
-    orderNo: orderNo
-  });
+    var payload = {};
+    Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+    payload.requestId = requestId;
+    payload.submittedAt = new Date().toISOString();
 
-  return fetch(config.orderApiUrl, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8"
-    },
-    body: JSON.stringify(payload)
-  }).then(function () {
-    return {
-      orderNo: orderNo,
-      demo: false
-    };
-  });
-}
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, SEND_TIMEOUT_MS) : null;
+
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow",
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error("order api HTTP " + res.status);
+      return res.text();
+    }).then(function (text) {
+      var json;
+      try { json = JSON.parse(text); }
+      catch (e) { throw new Error("order api の応答がJSONではありません（公開設定・URL・デプロイを確認）: " + text.slice(0, 120)); }
+      if (!json || json.ok !== true) throw new Error("order api エラー: " + (json && json.error ? json.error : "ok=true ではありません"));
+      if (!json.orderNo) throw new Error("orderNo がありません");
+      return { orderNo: json.orderNo, demo: false };
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
 
   /* ---- 完了画面 ---- */
   function initComplete(root) {

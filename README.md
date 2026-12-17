@@ -25,7 +25,7 @@ index.html のダブルクリックでも開けますが、ブラウザによっ
 | LINE友だち追加URL | js/config.js `lineUrl`（完了メールは実URLを直接記載） |
 | レシピ集PDF | js/config.js `recipePdfUrl` |
 | 郵便番号検索API | js/config.js `zipApiUrl`（応答が zipcloud 形式ならURL指定のみ） |
-| 注文受付・決済・メール送信 | js/config.js `orderApiUrl`、js/form.js `sendOrder` |
+| 注文受付（Googleスプレッドシート登録） | js/config.js `orderApiUrl`（GASの /exec URL）、js/form.js `sendOrder`。GAS側のコードは gas/Code.gs（別納品） |
 | カード入力欄・Amazon Pay | form.html の `.psp`（決済代行会社の部品に置き換え） |
 | 栄養成分表示（熱量・たんぱく質・脂質・炭水化物・食塩相当量） | index.html の `.nf` 表。**課題用の仮設定**（実際の商品には使用不可）。正式な分析値に差し替え |
 | プライバシーポリシー・利用規約 | privacy.html / terms.html |
@@ -34,6 +34,7 @@ index.html のダブルクリックでも開けますが、ブラウザによっ
 | デモの注意書き | `class="demo-note"` の箇所（接続後に削除） |
 
 ## 注意
-- 注文APIが未設定の間は、注文・決済・メール送信は行われません。
+- 注文APIが未設定・通信失敗・GASがエラーを返したときは、完了画面へ進まずエラーを表示します（登録成功を確認できたときだけ完了）。
+- 決済・メール送信は行いません（申込情報のスプレッドシート登録のみ）。
 - 入力内容はブラウザ内（sessionStorage）に一時保存します。パスワードとカード情報は保存しません。
 - 本番の `sendOrder` は、パスワードの受け渡し方法を接続先の仕様に合わせて実装してください（現在は送りません）。

@@ -13,6 +13,7 @@ window.KOMOREBI_CONFIG = {
   // 応答形式は { results: [{ address1, address2, address3 }] } を想定（js/form.js の lookupAddress）
   zipApiUrl: "",
 
-  // 注文受付API（決済・完了メール送信を行うサーバー）。空欄ならデモ動作です
+  // 注文受付API（Google Apps Script ウェブアプリのURL。https://script.google.com/macros/s/＿＿＿/exec の形）
+  // 必ず「/exec」で終わるURLを入れてください。空欄の間は送信できず、完了画面にも進みません。
   orderApiUrl: "https://script.google.com/macros/s/AKfycbw2DkASpD8Nj8Nf936SbCy1Aa_zRVroaPCaglzGSrk5Uv6yP8ym-hcWDjqxyGlIJ4ekKg/exec"
 };
