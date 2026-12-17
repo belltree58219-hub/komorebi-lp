@@ -14,5 +14,5 @@ window.KOMOREBI_CONFIG = {
   zipApiUrl: "",
 
   // 注文受付API（決済・完了メール送信を行うサーバー）。空欄ならデモ動作です
-  orderApiUrl: "orderApiUrl: "https://script.google.com/macros/s/AKfycbw2DkASpD8Nj8Nf936SbCy1Aa_zRVroaPCaglzGSrk5Uv6yP8ym-hcWDjqxyGlIJ4ekKg/exec","
+  orderApiUrl: "https://script.google.com/macros/s/AKfycbw2DkASpD8Nj8Nf936SbCy1Aa_zRVroaPCaglzGSrk5Uv6yP8ym-hcWDjqxyGlIJ4ekKg/exec"
 };
