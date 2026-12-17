@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ご注文内容の最終確認｜こもれび</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+<header class="topbar"><img src="images/logo.png" alt="KOMOREBI こもれび" width="660" height="207"></header>
+<ol class="steps" aria-label="申込の手順"><li class="done">1 入力</li><li aria-current="step">2 確認</li><li>3 完了</li></ol>
+<main class="body" id="confirm" hidden>
+  <h1>ご注文内容の最終確認</h1>
+  <p><strong>まだ申込は完了していません。</strong></p>
+  <section class="panel panel--key">
+    <h2>商品名・分量</h2>
+    <p>こもれび - KOMOREBI 鉄＋ビタミンC＋B12（60粒・30日分）<br>定期コース：各回1袋を、解約まで30日ごとに継続してお届けします。</p>
+    <h2>価格（税込）・送料</h2>
+    <dl class="amounts">
+      <dt>初回</dt><dd>980円</dd>
+      <dt>2回目以降（1回ごと）</dt><dd>2,784円</dd>
+      <dt>送料</dt><dd>無料</dd>
+      <dt>3回受け取った場合の総額</dt><dd>6,548円</dd>
+    </dl>
+  </section>
+  <section class="panel">
+    <h2>支払い方法</h2><p data-out="paymentLabel"></p>
+    <h2>請求時期</h2><p data-out="billing"></p>
+    <h2>発送の時期</h2><p>初回は申込から3営業日以内に発送します。2回目以降は30日ごとに発送します。</p>
+    <h2>キャンペーン期間（申込期間）</h2><p>2027年2月1日から2027年4月30日まで</p>
+  </section>
+  <section class="panel">
+    <h2>解約の条件と方法</h2><p>回数の縛りはなく、初回のみで解約できます。次回発送予定日の7日前までに、マイページ・電話（0120-000-000）・LINEでお手続きください。違約金はありません。お届け日の変更や休止もできます。</p>
+    <h2>返品の条件と方法</h2><p>お客様都合の返品はできません。不良品・誤配送は、到着後8日以内にご連絡いただければ、当社負担で交換または返金します。</p>
+  </section>
+  <section class="panel">
+    <h2>お客様情報</h2>
+    <p class="user" data-out="customer"></p>
+    <a href="form.html">修正する</a>
+  </section>
+  <p class="demo-note">デモ版です。下のボタンを押しても、注文の送信と決済は行われません。</p>
+  <button class="btn btn--apply" type="button" id="submit-order">この内容で定期購入を申し込む</button>
+  <p class="error" id="submit-error" role="alert"></p>
+  <a class="subbtn" href="form.html">入力画面に戻って修正する</a>
+</main>
+<noscript><p class="body">この画面の表示にはJavaScriptが必要です。</p></noscript>
+</div>
+<script src="js/config.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>

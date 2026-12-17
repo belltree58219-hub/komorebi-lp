@@ -1,1 +1,39 @@
-# komorebi-lp
+# こもれび - KOMOREBI 定期購入LP（SP・タブレット・PC対応）
+
+HTML5 / CSS3 / Vanilla JavaScript のみで作成。フレームワーク・外部ライブラリは使っていません
+（Webフォントのみ Google Fonts を読み込みます。オフライン時は端末の標準フォントになります）。
+
+## 開き方
+VS Code でこのフォルダを開き、Live Server で index.html を表示してください。
+index.html のダブルクリックでも開けますが、ブラウザによっては確認画面へ入力内容を引き継げない場合があります。
+
+## 画面幅ごとの表示（css/style.css）
+- 599px以下：スマートフォン版
+- 600〜1023px：タブレット版（高さ500px未満の横向きスマホはスマホ版）
+- 1024px以上：PC版。FVは横長画像 images/fv-wide-provisional.jpg を使用
+
+## ファイル
+- index.html … LP本体　/ form.html … 入力　/ confirm.html … 最終確認　/ complete.html … 完了
+- mail.html … 完了メールのテンプレート　/ line.html … 友だち追加後の画面
+- legal.html … 特商法表記　/ privacy.html・terms.html … 仮ページ
+- css/style.css … 役割ごとに番号付きの見出しで整理
+- js/config.js … 外部サービスの接続設定　/ js/main.js … 共通　/ js/form.js … フォーム〜完了
+
+## 公開前に接続・差し替えるもの
+| 対象 | 場所 |
+|---|---|
+| LINE友だち追加URL | js/config.js `lineUrl`（完了メールは実URLを直接記載） |
+| レシピ集PDF | js/config.js `recipePdfUrl` |
+| 郵便番号検索API | js/config.js `zipApiUrl`（応答が zipcloud 形式ならURL指定のみ） |
+| 注文受付・決済・メール送信 | js/config.js `orderApiUrl`、js/form.js `sendOrder` |
+| カード入力欄・Amazon Pay | form.html の `.psp`（決済代行会社の部品に置き換え） |
+| 栄養成分表示（熱量・たんぱく質・脂質・炭水化物・食塩相当量） | index.html の `.nf` 表。**課題用の仮設定**（実際の商品には使用不可）。正式な分析値に差し替え |
+| プライバシーポリシー・利用規約 | privacy.html / terms.html |
+| FVの高解像度写真 | images/fv-provisional.jpg（スマホ）、images/fv-wide-provisional.jpg（PC） |
+| 公式サイト・SNSのURL | index.html のフッター（現在はダミー） |
+| デモの注意書き | `class="demo-note"` の箇所（接続後に削除） |
+
+## 注意
+- 注文APIが未設定の間は、注文・決済・メール送信は行われません。
+- 入力内容はブラウザ内（sessionStorage）に一時保存します。パスワードとカード情報は保存しません。
+- 本番の `sendOrder` は、パスワードの受け渡し方法を接続先の仕様に合わせて実装してください（現在は送りません）。
