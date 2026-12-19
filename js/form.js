@@ -277,10 +277,29 @@
     });
   }
 
+  /* ---- 完了画面：LINE案内の確認用プレビュー ---- */
+  function isLinePreview() {
+    try { return new URLSearchParams(location.search).get("preview") === "line"; }
+    catch (e) { return false; }
+  }
+  function showLinePreview(root) {
+    root.classList.add("is-preview");
+    Array.prototype.forEach.call(root.children, function (el) {
+      var keep = el.classList.contains("line-card") || el.hasAttribute("data-preview") ||
+        el.getAttribute("href") === "index.html";
+      if (keep) el.removeAttribute("hidden"); else el.setAttribute("hidden", ""); // SVGにも効くよう属性で切り替える
+    });
+    root.hidden = false;
+  }
+
   /* ---- 完了画面 ---- */
   function initComplete(root) {
     var order = load(ORDER_KEY);
-    if (!order) { document.getElementById("no-order").hidden = false; return; }
+    if (!order) {
+      // 確認用：complete.html?preview=line のときだけ、申し込み情報なしでLINE案内を表示する
+      if (isLinePreview()) { showLinePreview(root); return; }
+      document.getElementById("no-order").hidden = false; return;
+    }
     fill(order, "data-out");
     if (!order.demo) document.querySelector("[data-demo]").hidden = true;
     root.hidden = false;

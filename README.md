@@ -17,6 +17,7 @@ index.html のダブルクリックでも開けますが、ブラウザによっ
 - mail.html … 完了メールのテンプレート　/ line.html … 友だち追加後の画面
 - legal.html … 特商法表記　/ privacy.html・terms.html … 仮ページ
 - css/style.css … 役割ごとに番号付きの見出しで整理
+- complete.html?preview=line … LINE案内だけを確認するプレビュー（申し込み不要）
 - js/config.js … 外部サービスの接続設定　/ js/main.js … 共通　/ js/form.js … フォーム〜完了
 
 ## 公開前に接続・差し替えるもの

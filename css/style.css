@@ -321,6 +321,11 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
 .doc dl { margin: 0; padding: 4px 16px; border-radius: 14px; background: var(--card); }
 .doc dt { padding-top: 10px; font-weight: 700; }
 .doc dd { margin: 0; padding-bottom: 6px; }
+.doc ol, .doc ul { margin: 8px 0; padding-left: 1.6em; }
+.doc li { margin-bottom: 6px; }
+.doc li > ul, .doc li > ol { margin: 6px 0 0; }
+.doc .demo-note { margin-bottom: 16px; }
+.doc dl { margin-bottom: 12px; }
 .mail { min-height: 100vh; padding: 22px 20px 36px; background: #fff; font-size: 13.5px; }
 .mail h1 { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
 .mail h2 { margin: 18px 0 2px; font-size: 13.5px; }
@@ -535,6 +540,7 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
   #complete > .demo-note { justify-self: center; margin-bottom: 32px; }
   #complete > section { grid-column: 1; padding: 24px 28px; }
   #complete > .line-card { grid-column: 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; padding: 40px 28px; }
+  #complete.is-preview > .line-card { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: 100%; max-width: 520px; }
   #no-order { max-width: 640px; text-align: center; }
 
   /* 規定ページ・メール・LINE画面 */
