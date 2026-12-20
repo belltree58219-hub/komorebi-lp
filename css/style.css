@@ -620,3 +620,13 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
     .faq details[open]::details-content { block-size: auto; }
   }
 }
+
+/* CTAボタン：タップ・クリック時の四角い灰色の枠や暗転を出さない（キーボードのフォーカス表示は残す） */
+.btn, .subbtn {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-appearance: none; appearance: none;
+}
+.btn:focus:not(:focus-visible), .subbtn:focus:not(:focus-visible) { outline: none; }
+.btn:not([disabled]):active { filter: none; }
