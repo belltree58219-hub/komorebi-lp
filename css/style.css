@@ -589,3 +589,34 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
 .photo[hidden] { display: none; }
 .photo img { width: 100%; height: auto; border-radius: 16px; }
 @media (min-width: 1024px) { .photo img { height: 420px; object-fit: cover; border-radius: 20px; } }
+
+/* ============================================================
+ * アニメーション（ごく控えめ）
+ * 「動きを減らす」設定の端末では、すべて無効（最初から表示）
+ * ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* FV：コピー→価格欄の順に、やわらかく現れる（写真は最初から表示） */
+  @keyframes k-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes k-fade { from { opacity: 0; } to { opacity: 1; } }
+  .fv__title { animation: k-rise .8s cubic-bezier(.22, .61, .36, 1) .05s both; }
+  .fv__sub { animation: k-rise .8s cubic-bezier(.22, .61, .36, 1) .2s both; }
+  .fv__feature { animation: k-rise .8s cubic-bezier(.22, .61, .36, 1) .3s both; }
+  .fv .offer { animation: k-rise .8s cubic-bezier(.22, .61, .36, 1) .4s both; }
+  .sticky-cta { animation: k-fade .6s ease .9s both; }
+
+  /* スクロールで画面に入ったとき（js/main.js が .reveal を付けます） */
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .8s cubic-bezier(.22, .61, .36, 1), transform .8s cubic-bezier(.22, .61, .36, 1); transition-delay: var(--d, 0s); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* CTAボタン：ホバーで少し明るく、押すと1px沈む */
+  .btn { transition: filter .2s ease, transform .15s ease; }
+  .btn:not([disabled]):active { transform: translateY(1px); }
+  @media (hover: hover) { .btn:not([disabled]):hover { filter: brightness(1.04); } }
+
+  /* Q&A：開閉をなめらかに（対応ブラウザのみ。非対応でも通常どおり開閉します） */
+  @supports selector(details::details-content) {
+    .faq details { interpolate-size: allow-keywords; }
+    .faq details::details-content { block-size: 0; overflow: clip; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+    .faq details[open]::details-content { block-size: auto; }
+  }
+}

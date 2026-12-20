@@ -32,6 +32,40 @@
     }
   }
 
+  /* ---- スクロール時のやわらかい表示（トップページのみ・動きを減らす設定では何もしない） ---- */
+  function initReveal() {
+    if (!document.getElementById("empathy")) return;
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var targets = [];
+    function add(sel, step) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        el.style.setProperty("--d", (i * step).toFixed(2) + "s");
+        targets.push(el);
+      });
+    }
+    add("#empathy h2", 0);
+    add("#empathy .timeline li", 0.15);
+    add("#empathy .bridge", 0);
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
+    targets.forEach(function (el) {
+      // すでに画面内にあるものは動かさず、そのまま表示する
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  }
+
   initStickyCta();
   initExternalLinks();
+  initReveal();
 })();
