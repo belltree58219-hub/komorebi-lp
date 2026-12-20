@@ -10,7 +10,7 @@ index.html のダブルクリックでも開けますが、ブラウザによっ
 ## 画面幅ごとの表示（css/style.css）
 - 599px以下：スマートフォン版
 - 600〜1023px：タブレット版（高さ500px未満の横向きスマホはスマホ版）
-- 1024px以上：PC版。FVは横長画像 images/fv-wide-provisional.jpg を使用
+- 1024px以上：PC版。FVは横長画像 images/fv-wide.jpg を使用
 
 ## ファイル
 - index.html … LP本体　/ form.html … 入力　/ confirm.html … 最終確認　/ complete.html … 完了
@@ -30,7 +30,7 @@ index.html のダブルクリックでも開けますが、ブラウザによっ
 | カード入力欄・Amazon Pay | form.html の `.psp`（決済代行会社の部品に置き換え） |
 | 栄養成分表示（熱量・たんぱく質・脂質・炭水化物・食塩相当量） | index.html の `.nf` 表。**課題用の仮設定**（実際の商品には使用不可）。正式な分析値に差し替え |
 | プライバシーポリシー・利用規約 | privacy.html / terms.html |
-| FVの高解像度写真 | images/fv-provisional.jpg（スマホ）、images/fv-wide-provisional.jpg（PC） |
+| 人物写真（任意） | images/empathy-morning.jpg（共感）、images/hand-product.jpg（飲み方）。置くと表示、未配置なら非表示 |
 | 公式サイト・SNSのURL | index.html のフッター（現在はダミー） |
 | デモの注意書き | `class="demo-note"` の箇所（接続後に削除） |
 

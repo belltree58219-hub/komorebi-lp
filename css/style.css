@@ -583,3 +583,9 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
     -webkit-mask-image: linear-gradient(to right, transparent, #000 24%, #000 94%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 24%, #000 94%, transparent); }
 }
+
+/* 人物写真の枠（画像ファイルがあるときだけ表示） */
+.photo { margin: 20px 0 0; }
+.photo[hidden] { display: none; }
+.photo img { width: 100%; height: auto; border-radius: 16px; }
+@media (min-width: 1024px) { .photo img { height: 420px; object-fit: cover; border-radius: 20px; } }
