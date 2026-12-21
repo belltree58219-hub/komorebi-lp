@@ -630,3 +630,8 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
 }
 .btn:focus:not(:focus-visible), .subbtn:focus:not(:focus-visible) { outline: none; }
 .btn:not([disabled]):active { filter: none; }
+
+/* LINE案内画面：下部メニューをリンク化（見た目は従来どおり） */
+.chat__menu a { display: block; padding: 22px 4px; background: var(--ivory); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.doc .demo-note ul { margin: 6px 0 0; padding-left: 1.4em; }
+.doc .demo-note li { margin-bottom: 2px; }

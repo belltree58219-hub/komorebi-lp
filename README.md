@@ -24,7 +24,7 @@ index.html のダブルクリックでも開けますが、ブラウザによっ
 | 対象 | 場所 |
 |---|---|
 | LINE友だち追加URL | js/config.js `lineUrl`（完了メールは実URLを直接記載） |
-| レシピ集PDF | js/config.js `recipePdfUrl` |
+| レシピ集PDF | files/komorebi-recipe.pdf（課題用サンプル。js/config.js `recipePdfUrl` 設定済み）。実配布前に監修者の確認が必要 |
 | 郵便番号検索API | js/config.js `zipApiUrl`（応答が zipcloud 形式ならURL指定のみ） |
 | 注文受付（Googleスプレッドシート登録） | js/config.js `orderApiUrl`（GASの /exec URL）、js/form.js `sendOrder`。GAS側のコードは gas/Code.gs（別納品） |
 | カード入力欄・Amazon Pay | form.html の `.psp`（決済代行会社の部品に置き換え） |
@@ -38,6 +38,10 @@ index.html のダブルクリックでも開けますが、ブラウザによっ
 - FVのコピーと価格欄のやわらかい表示、共感セクションのスクロール表示、Q&Aの開閉、CTAボタンの反応。css/style.css 末尾と js/main.js の `initReveal` に集約
 - 端末の「視差効果を減らす」設定、またはJS無効のときは、すべて動かさず最初から表示
 - 動きを外したいときは、style.css 末尾の「アニメーション」ブロックを削除
+
+## LINE案内画面の運用（課題用）
+- お届け日の変更・休止、解約は、下部メニューから mailto（メール作成画面）で連絡。自動システムやマイページはなし
+- 宛先は課題資料の架空アドレス（support@komorebi-lab.example）で、実際には届きません。実アドレスは本番前に差し替え（line.html のリンク）
 
 ## 注意
 - 注文APIが未設定・通信失敗・GASがエラーを返したときは、完了画面へ進まずエラーを表示します（登録成功を確認できたときだけ完了）。

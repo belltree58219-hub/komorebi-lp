@@ -7,7 +7,7 @@ window.KOMOREBI_CONFIG = {
   lineUrl: "",
 
   // 朝食レシピ集PDFのURL（例："files/recipe.pdf"）
-  recipePdfUrl: "",
+  recipePdfUrl: "files/komorebi-recipe.pdf",
 
   // 郵便番号検索API。"{zip}" が7桁の番号に置き換わります
   // 応答形式は { results: [{ address1, address2, address3 }] } を想定（js/form.js の lookupAddress）
