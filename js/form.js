@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var config = window.KOMOREBI_CONFIG || {};
-  var DRAFT_KEY = "komorebi.draft";   // 入力内容（パスワード・カード情報は保存しない）
+  var DRAFT_KEY = "komorebi.draft";   // 入力内容（カード情報は保存しない）
   var ORDER_KEY = "komorebi.order";   // 完了画面で表示する内容
   var REQUEST_KEY = "komorebi.requestId"; // 二重登録防止用の申込ID
 
@@ -50,7 +50,6 @@
     address: required("住所を入力してください。"),
     tel: function (v) { return /^0\d{9,10}$/.test(digits(v)) ? "" : "電話番号は10〜11桁の数字で入力してください。"; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "メールアドレスの形式で入力してください（例：sample@example.com）。"; },
-    password: function (v) { return /^[A-Za-z0-9]{8,}$/.test(v) ? "" : "8文字以上の半角英数字で入力してください。"; },
     agreeTerms:   function (v, el) { return el.checked ? "" : "利用規約への同意が必要です。"; },
     agreePrivacy: function (v, el) { return el.checked ? "" : "プライバシーポリシーへの同意が必要です。"; }
   };
@@ -112,7 +111,7 @@
       });
     }
 
-    // 確認画面から戻ったときは入力内容を復元する（同意とパスワードは再入力）
+    // 確認画面から戻ったときは入力内容を復元する（同意は再入力）
     var draft = load(DRAFT_KEY);
     if (draft) {
       Object.keys(draft).forEach(function (name) {
@@ -121,8 +120,6 @@
         if (name === "news") el.checked = draft[name];
         else el.value = draft[name];
       });
-      document.querySelector('[for="password"]').parentNode.querySelector(".hint").textContent =
-        "安全のためパスワードは保存していません。もう一度入力してください。";
       lastZip = digits(form.elements.zip.value);
     }
     showPayment();
@@ -182,7 +179,6 @@
       "〒" + d.zip.slice(0, 3) + "-" + d.zip.slice(3) + " " + d.address + (d.building ? " " + d.building : ""),
       "電話：" + d.tel,
       "メール：" + d.email,
-      "マイページ用パスワード：入力済み（非表示）",
       "お知らせメール：" + (d.news ? "受け取る" : "受け取らない")
     ].join("\n");
     fill({ paymentLabel: pay.label, billing: pay.billing, customer: customer }, "data-out");
