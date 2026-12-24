@@ -65,7 +65,44 @@
     });
   }
 
+  /* ---- FVの背景スライド（ゆっくりしたフェード・自動再生。動きを減らす設定では切り替えない） ---- */
+  function initFvSlider() {
+    var root = document.querySelector("[data-fv-slider]");
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll(".fv__slide"));
+    if (slides.length < 2) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var INTERVAL = 6500, FADE = 2000;
+    var cur = 0, busy = false, timer = null;
+
+    function ready(img) {
+      if (img.complete && img.naturalWidth) return Promise.resolve();
+      return new Promise(function (res) { img.addEventListener("load", res); img.addEventListener("error", res); });
+    }
+    function next() {
+      if (busy || document.hidden) return;
+      var to = (cur + 1) % slides.length;
+      var from = slides[cur], incoming = slides[to];
+      busy = true;
+      incoming.classList.add("is-next");
+      void incoming.offsetWidth;            // 初期状態（透明）を確定してからフェードイン
+      incoming.classList.add("is-on");
+      setTimeout(function () {              // 完全に重なってから前の画像を外す（背景色が透けてちらつかない）
+        incoming.classList.remove("is-next", "is-on");
+        incoming.classList.add("is-active");
+        from.classList.remove("is-active");
+        cur = to; busy = false;
+      }, FADE + 80);
+    }
+    // すべての画像を読み込み終えてから開始（途中で空白が出ない）
+    Promise.all(slides.map(function (s) { return ready(s.querySelector("img")); })).then(function () {
+      timer = setInterval(next, INTERVAL);
+    });
+  }
+
   initStickyCta();
   initExternalLinks();
   initReveal();
+  initFvSlider();
 })();
