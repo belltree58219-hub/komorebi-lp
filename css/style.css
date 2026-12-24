@@ -766,3 +766,11 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
 @media (max-width: 599px) and (min-height: 700px) {
   .fv__stage { height: clamp(580px, calc(100svh - var(--cta-h) - 200px), 620px); }
 }
+
+/* スマホの女性の写真：下にそろえて、顔・両手・商品・マグを画面内に収める */
+@media (max-width: 599px) {
+  .fv__stage .fv__slide--3 img { object-position: 50% 100%; }
+}
+@media (min-width: 600px) and (max-width: 1023px) and (max-height: 499px) {
+  .fv__stage .fv__slide--3 img { object-position: 50% 80%; }
+}
