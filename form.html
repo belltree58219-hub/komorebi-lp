@@ -10,13 +10,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div class="page">
 <header class="topbar"><img src="images/logo.png" alt="KOMOREBI こもれび" width="660" height="207"></header>
 <ol class="steps" aria-label="申込の手順"><li aria-current="step">1 入力</li><li>2 確認</li><li>3 完了</li></ol>
 <main class="body">
+  <p class="site-note">このページは制作課題用のデモサイトです。実在の商品の販売・申込受付は行っていません。実際の個人情報は入力しないでください。</p>
   <div class="mini-offer"><img src="images/package-with-tablets.jpg" alt=""><div><strong>こもれび 定期コース</strong><br>初回980円・2回目以降2,784円（税込）<br>送料無料・回数の縛りなし</div></div>
   <h1>お客様情報の入力</h1>
   <noscript><p class="error-summary">お申し込みにはJavaScriptを有効にしてください。</p></noscript>
@@ -24,7 +25,7 @@
   <form id="order-form" novalidate>
     <fieldset class="field"><legend>氏名 <span class="tag">必須</span></legend><div class="pair"><div><input class="input" id="lastName" name="lastName" aria-describedby="lastName-error" autocomplete="family-name" placeholder="姓（例：佐藤）" aria-label="姓"><span class="error" id="lastName-error"></span></div><div><input class="input" id="firstName" name="firstName" aria-describedby="firstName-error" autocomplete="given-name" placeholder="名（例：美咲）" aria-label="名"><span class="error" id="firstName-error"></span></div></div></fieldset>
     <fieldset class="field"><legend>フリガナ <span class="tag">必須</span></legend><div class="pair"><div><input class="input" id="lastKana" name="lastKana" aria-describedby="lastKana-error" placeholder="セイ" aria-label="セイ"><span class="error" id="lastKana-error"></span></div><div><input class="input" id="firstKana" name="firstKana" aria-describedby="firstKana-error" placeholder="メイ" aria-label="メイ"><span class="error" id="firstKana-error"></span></div></div></fieldset>
-    <div class="field"><label for="zip">郵便番号 <span class="tag">必須</span></label><input class="input input--zip" id="zip" name="zip" aria-describedby="zip-error" inputmode="numeric" autocomplete="postal-code" placeholder="1500001" maxlength="8"><span class="error" id="zip-error"></span><span class="hint" id="zip-status" aria-live="polite">7桁の数字を入力すると、住所を検索します。</span></div>
+    <div class="field"><label for="zip">郵便番号 <span class="tag">必須</span></label><input class="input input--zip" id="zip" name="zip" aria-describedby="zip-error" inputmode="numeric" autocomplete="postal-code" placeholder="1500001" maxlength="8"><span class="error" id="zip-error"></span><span class="hint" id="zip-status" aria-live="polite">住所は直接入力してください。</span></div>
     <div class="field"><label for="address">住所 <span class="tag">必須</span></label><input class="input" id="address" name="address" aria-describedby="address-error" autocomplete="street-address" placeholder="都道府県・市区町村・番地"><span class="error" id="address-error"></span></div>
     <div class="field"><label for="building">建物名・部屋番号 <span class="tag tag--opt">任意</span></label><input class="input" id="building" name="building" aria-describedby="building-error" autocomplete="address-line2"><span class="error" id="building-error"></span></div>
     <div class="field"><label for="tel">電話番号 <span class="tag">必須</span></label><input class="input" id="tel" name="tel" aria-describedby="tel-error" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="09000000000"><span class="error" id="tel-error"></span></div>

@@ -101,7 +101,15 @@
     });
   }
 
+  /* ---- フッターのダミーリンク（課題用）はページを移動させない ---- */
+  function initDummyLinks() {
+    document.querySelectorAll('.footer__sns a[aria-disabled="true"]').forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); });
+    });
+  }
+
   initStickyCta();
+  initDummyLinks();
   initExternalLinks();
   initReveal();
   initFvSlider();

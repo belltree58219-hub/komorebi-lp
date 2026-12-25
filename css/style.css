@@ -51,6 +51,8 @@ ul, ol { margin: 0; padding: 0; }
 .btn--line { background: var(--leaf-deep); color: #fff; font-size: 15px; min-height: 62px; }
 .btn[disabled] { background: #D8D2C4; color: var(--sub); cursor: default; }
 .demo-note { font-size: 12px; line-height: 1.7; color: var(--sub); border: 1px dashed var(--sub); border-radius: 8px; padding: 8px 12px; }
+/* 制作課題用デモの注意書き（接続状態にかかわらず常に表示） */
+.site-note { font-size: 13px; line-height: 1.7; color: var(--text); border: 1px dashed var(--sub); border-radius: 8px; padding: 8px 12px; }
 .todo { background: #FFF1B8; padding: 0 4px; }
 
 /* 4-1. ファーストビュー */
@@ -134,6 +136,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* 4-6. 品質 */
 .quality { background: var(--leaf-dark); color: #fff; }
+.quality .footnote { color: #fff; font-size: 13px; }
 .photos2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 12.5px; line-height: 1.65; }
 .photos2 figure { margin: 0; }
 .photos2 img { width: 100%; border-radius: 12px; }
@@ -444,7 +447,7 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
   .photos2 { gap: 32px; max-width: 960px; margin: 0 auto; font-size: 17px; }
   .photos2 img { border-radius: 20px; }
   .photos2 figcaption { margin-top: 14px; }
-  .quality .footnote { margin-top: 24px; font-size: 15px !important; }
+  .quality .footnote { margin-top: 24px; font-size: 15px; }
 
   /* 9-7. 飲み方：左に飲み方と注意、右に商品情報 */
   #howto { display: grid; grid-template-columns: 420px 1fr; column-gap: 80px; grid-template-rows: auto auto 1fr; align-content: start; }
@@ -533,11 +536,13 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
   #confirm > section { grid-column: auto; margin-bottom: 24px; padding: 24px 28px; }
   #confirm > h1, #confirm > p { text-align: center; }
   #confirm > .demo-note, #confirm > .btn, #confirm > .subbtn { width: 440px; justify-self: center; }
+  #confirm > .site-note { justify-self: center; }
 
   /* 完了：左に注文内容と解約方法、右にLINE */
   #complete { max-width: 1000px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 24px; align-content: start; }
   #complete > * { grid-column: 1 / -1; }
   #complete > .demo-note { justify-self: center; margin-bottom: 32px; }
+  #complete > .site-note { justify-self: center; }
   #complete > section { grid-column: 1; padding: 24px 28px; }
   #complete > .line-card { grid-column: 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; padding: 40px 28px; }
   #complete.is-preview > .line-card { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: 100%; max-width: 520px; }
