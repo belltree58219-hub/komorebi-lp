@@ -774,3 +774,10 @@ input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); }
 @media (min-width: 600px) and (max-width: 1023px) and (max-height: 499px) {
   .fv__stage .fv__slide--3 img { object-position: 50% 80%; }
 }
+/* スマホ：写真の高さを、実際に見えている領域（アドレスバーと固定ボタンを除く）に合わせる */
+@media (max-width: 599px) {
+  .fv__stage { height: clamp(500px, calc(100vh - var(--cta-h) - 76px), 600px); height: clamp(500px, calc(100svh - var(--cta-h) - 76px), 600px); }
+}
+@media (max-width: 599px) and (max-height: 620px) {
+  .fv__stage { height: clamp(440px, calc(100vh - var(--cta-h)), 540px); height: clamp(440px, calc(100svh - var(--cta-h)), 540px); }
+}
